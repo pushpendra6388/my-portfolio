@@ -5,10 +5,30 @@
 
 }
   body {
-    background: #0b0b14;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  }
+    background: linear-gradient(
+        -45deg,
+        #0b0b14,
+        #17102b,
+        #101b35,
+        #0b0b14
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
   nav {
     display: flex;
     justify-content: space-between;
@@ -27,24 +47,53 @@
     font-weight: bold;
     letter-spacing: 1px;
   }
-.hero {
+  .hero {
     text-align: center;
-    padding: 100px 20px;
+    padding: 120px 20px;
 }
+
 .hero h1 {
-    font-size: 45px;
+    font-size: 55px;
     color: #ff4ecd;
+    text-shadow: 0 0 10px #ff4ecd,
+                 0 0 25px #ff4ecd,
+                 0 0 40px #ff4ecd66;
+    animation: fadeIn 1.5s ease;
 }
+
 .hero p {
     margin: 20px;
+    font-size: 18px;
+    color: #d1d5db;
+    line-height: 1.8;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 button {
-    background: #ff4ecd;
-    color: #fff;
+    background: linear-gradient(135deg, #ff4ecd, #8b5cf6);
+    color: white;
     padding: 14px 30px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px #ff4ecd55;
+}
 
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #ff4ecd99;
 }
 .cards {
     display: grid;
@@ -59,7 +108,7 @@ button {
 }
 .cards div {
     cursor: pointer;
-    transition: all 4.0s ease;
+    transition: all 0.4s ease;
 }
 .cards div:hover {
     transform: translateY(-12px) scale(1.04);
@@ -100,10 +149,18 @@ button {
     gap: 20px;
 }
 .project-card {
-    background: #1b1b33;
+    background: linear-gradient(145deg, #1b1b33, #252545);
     padding: 30px;
-    border-radius: 15px;
-    transition: 0.4s;
+    border-radius: 18px;
+    border: 1px solid #ff4ecd44;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 20px #00000033;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #ff4ecd;
+    box-shadow: 0 10px 30px #ff4ecd55;
 }
 .project-card h3 {
     color: #22d3ee;
@@ -184,12 +241,21 @@ button {
 
 }
 .skills span {
-    background: #2563eb;
-    padding: 12px 20px;
-    border-radius: 8px;
+    background: linear-gradient(135deg, #25254a, #323263);
+    padding: 14px 24px;
+    border: 1px solid #ff4ecd55;
+    border-radius: 12px;
     color: white;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 15px #00000033;
+}
+
+.skills span:hover {
+    background: linear-gradient(135deg, #ff4ecd, #22d3ee);
+    color: white;
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px #ff4ecd66;
 }
 .skills span:hover{
     background-color: #ff4ecd;
@@ -260,9 +326,17 @@ button {
 @media (max-width: 768px) {
 
     .hero {
-        padding: 60px 15px;
+    padding: 70px 15px;
+}
 
-    }
+.hero h1 {
+    font-size: 34px;
+}
+
+.hero p {
+    font-size: 15px;
+    margin: 15px 0;
+}
     .projects-container {
         grid-template-columns: 1fr;
 
